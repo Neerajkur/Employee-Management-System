@@ -1,0 +1,51 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <Dialog
+        title="Add New Employee"
+        contentWidth="400px">
+
+        <content>
+            <form:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout">
+                <form:content>
+
+                    <Label text="Name"/>
+                    <Input id="idNewName" placeholder="Enter Name"/>
+
+                    <Label text="Department"/>
+                    <Input id="idNewDepartment" placeholder="Enter Department"/>
+
+                    <Label text="Role"/>
+                    <Input id="idNewRole" placeholder="Enter Role"/>
+
+                    <Label text="Salary"/>
+                    <Input id="idNewSalary" placeholder="Enter Salary"/>
+
+                    <Label text="Status"/>
+                    <Input id="idNewStatus" placeholder="Enter Status"/>
+
+                </form:content>
+            </form:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Save"
+                type="Accept"
+                press=".onSaveEmployee"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Cancel"
+                type="Reject"
+                press=".onCancelEmployee"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>
