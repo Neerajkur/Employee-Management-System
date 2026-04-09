@@ -1,0 +1,129 @@
+<mvc:View
+    controllerName="empms.controller.DetailView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page
+        title="Employee Detail"
+        showNavButton="true"
+        navButtonPress=".onBack">
+
+        <headerContent>
+            <Button
+                text="Edit"
+                type="Emphasized"
+                press=".onEdit"
+                visible="{= !${/editMode} }"/>
+            <Button
+                text="Save"
+                type="Accept"
+                press=".onSave"
+                visible="{= ${/editMode} }"/>
+            <Button
+                text="Cancel"
+                type="Reject"
+                press=".onCancel"
+                visible="{= ${/editMode} }"/>
+        </headerContent>
+
+        <content>
+
+            <!-- Avatar + Name + Role -->
+            <VBox
+                alignItems="Center"
+                class="sapUiMediumMarginTop sapUiMediumMarginBottom">
+                <Avatar
+                    initials="{initials}"
+                    displaySize="L"
+                    backgroundColor="Accent1"/>
+                <Title
+                    text="{name}"
+                    level="H2"
+                    class="sapUiSmallMarginTop"/>
+                <Text
+                    text="{role}"
+                    class="sapUiTinyMarginTop"/>
+                <Text
+                    text="{department}"
+                    class="sapUiTinyMarginTop"/>
+            </VBox>
+
+            <!-- Employee Details Form -->
+            <form:SimpleForm
+                editable="false"
+                layout="ResponsiveGridLayout"
+                class="sapUiSmallMarginTop sapUiMediumMarginBegin sapUiMediumMarginEnd">
+
+                <form:content>
+
+                    <Label text="Employee ID"/>
+                    <VBox>
+                        <Text text="{id}" visible="{= !${/editMode} }"/>
+                        <Input id="idEmpId" value="{id}" visible="{= ${/editMode} }" placeholder="Enter ID"/>
+                    </VBox>
+
+                    <Label text="Name"/>
+                    <VBox>
+                        <Text text="{name}" visible="{= !${/editMode} }"/>
+                        <Input id="idName" value="{name}" visible="{= ${/editMode} }" placeholder="Enter Name"/>
+                    </VBox>
+
+                    <Label text="Department"/>
+                    <VBox>
+                        <Text text="{department}" visible="{= !${/editMode} }"/>
+                        <Input id="idDepartment" value="{department}" visible="{= ${/editMode} }" placeholder="Enter Department"/>
+                    </VBox>
+
+                    <Label text="Role"/>
+                    <VBox>
+                        <Text text="{role}" visible="{= !${/editMode} }"/>
+                        <Input id="idRole" value="{role}" visible="{= ${/editMode} }" placeholder="Enter Role"/>
+                    </VBox>
+
+                    <Label text="Salary"/>
+                    <VBox>
+                        <Text text="{salary}" visible="{= !${/editMode} }"/>
+                        <Input id="idSalary" value="{salary}" visible="{= ${/editMode} }" placeholder="Enter Salary"/>
+                    </VBox>
+
+                    <Label text="Status"/>
+                    <VBox>
+                        <Text text="{status}" visible="{= !${/editMode} }"/>
+                        <Input id="idStatus" value="{status}" visible="{= ${/editMode} }" placeholder="Enter Status"/>
+                    </VBox>
+
+                </form:content>
+            </form:SimpleForm>
+
+            <!-- Action Buttons -->
+            <HBox
+                justifyContent="Center"
+                class="sapUiMediumMarginTop sapUiMediumMarginBottom">
+                <Button
+                    text="Edit"
+                    type="Emphasized"
+                    press=".onEdit"
+                    class="sapUiSmallMarginEnd"
+                    visible="{= !${/editMode} }"/>
+                <Button
+                    text="Delete"
+                    type="Reject"
+                    press=".onDelete"
+                    visible="{= !${/editMode} }"/>
+                <Button
+                    text="Save"
+                    type="Accept"
+                    press=".onSave"
+                    class="sapUiSmallMarginEnd"
+                    visible="{= ${/editMode} }"/>
+                <Button
+                    text="Cancel"
+                    type="Reject"
+                    press=".onCancel"
+                    visible="{= ${/editMode} }"/>
+            </HBox>
+
+        </content>
+    </Page>
+</mvc:View>
